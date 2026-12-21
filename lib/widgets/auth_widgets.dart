@@ -1,5 +1,3 @@
-
-
 import 'package:material_ui/material_ui.dart';
 
 class AppColors {
@@ -101,22 +99,6 @@ class AuthHeader extends StatelessWidget {
                 style: TextStyle(fontSize: 12, color: AppColors.muted),
               ),
             ],
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-          decoration: BoxDecoration(
-            color: AppColors.badgeBg,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.badgeBorder),
-          ),
-          child: const Text(
-            "User / Admin",
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: AppColors.brand,
-            ),
           ),
         ),
       ],
@@ -258,8 +240,10 @@ class _AuthFieldState extends State<AuthField> {
             hintStyle: const TextStyle(color: Color(0xFF9E9E9E)),
             filled: true,
             fillColor: Colors.white,
-            contentPadding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 18,
+            ),
             border: _border(AppColors.border),
             enabledBorder: _border(AppColors.border),
             focusedBorder: _border(AppColors.brand, 1.5),
