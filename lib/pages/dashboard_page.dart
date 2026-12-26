@@ -20,7 +20,7 @@ class _DashboardPageState extends State<DashboardPage> {
         child: IndexedStack(
           index: _tab,
           children: const [
-            Center(child: Text("Explore")),
+            _ExploreTab(),
             Center(child: Text("Favourites")),
             Center(child: Text("Profile")),
           ],
@@ -52,6 +52,68 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ExploreTab extends StatelessWidget {
+  const _ExploreTab();
+
+  @override
+  Widget build(BuildContext context) {
+    return const SingleChildScrollView(
+      padding: EdgeInsets.all(20),
+      child: _Header(),
+    );
+  }
+}
+
+class _Header extends StatelessWidget {
+  const _Header();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Handmade Nepali Crafts",
+                style: TextStyle(fontSize: 13, color: AppColors.muted),
+              ),
+              SizedBox(height: 4),
+              Text(
+                "Crafted Nepal",
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.text,
+                ),
+              ),
+            ],
+          ),
+        ),
+        Container(
+          width: 40,
+          height: 40,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFEF3C7),
+            shape: BoxShape.circle,
+            border: Border.all(color: const Color(0xFFFDE68A)),
+          ),
+          child: const Text(
+            "RS",
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: Color(0xFF78350F),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
