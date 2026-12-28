@@ -1,5 +1,41 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:mobileapplicationapp/widgets/auth_widgets.dart';
+import 'package:mobileapplicationapp/widgets/craft_card.dart';
+
+const _crafts = [
+  Craft(
+    name: "Handmade woolen Shawl",
+    category: "Pashmina",
+    artisan: "Lalitpur Weavers",
+    price: 6500,
+    stock: 8,
+    image: "assets/images/pashmina_shawl.png",
+  ),
+  Craft(
+    name: "Hammered Brass Singing Bowl",
+    category: "Singing Bowls",
+    artisan: "Patan Metal Craft",
+    price: 3200,
+    stock: 5,
+    image: "assets/images/singing_bowl.png",
+  ),
+  Craft(
+    name: "Bhaktapur Black Clay Tea Set",
+    category: "Pottery",
+    artisan: "Pottery Square",
+    price: 1850,
+    stock: 2,
+    image: "assets/images/clay_tea_set.png",
+  ),
+  Craft(
+    name: "Carved Newari Peacock Window",
+    category: "Woodcraft",
+    artisan: "Bungamati Carvers",
+    price: 4900,
+    stock: 4,
+    image: "assets/images/peacock_window.png",
+  ),
+];
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -56,14 +92,124 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 }
 
-class _ExploreTab extends StatelessWidget {
+class _ExploreTab extends StatefulWidget {
   const _ExploreTab();
 
   @override
+  State<_ExploreTab> createState() => _ExploreTabState();
+}
+
+class _ExploreTabState extends State<_ExploreTab> {
+  String _query = "";
+
+  List<Craft> get _visibleCrafts {
+    final query = _query.trim().toLowerCase();
+    return _crafts.where((craft) {
+      final searchable = "${craft.name} ${craft.artisan} ${craft.category}"
+          .toLowerCase();
+      return searchable.contains(query);
+    }).toList();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const SingleChildScrollView(
-      padding: EdgeInsets.all(20),
-      child: _Header(),
+    final crafts = _visibleCrafts;
+
+    return CustomScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      slivers: [
+        SliverToBoxAdapter(
+          child: Column(
+            children: [
+              const Padding(
+                padding: EdgeInsets.fromLTRB(20, 20, 20, 20),
+                child: _Header(),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: _searchField(),
+              ),
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        "${crafts.length} "
+                        "${crafts.length == 1 ? 'craft' : 'crafts'} available",
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF4B4B45),
+                        ),
+                      ),
+                    ),
+                    const Text(
+                      "Handcrafted in Nepal",
+                      style: TextStyle(fontSize: 13, color: Color(0xFF9E9E9E)),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+          ),
+        ),
+        if (crafts.isEmpty)
+          const SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.all(40),
+              child: Text(
+                "No crafts found",
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 14, color: AppColors.muted),
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            sliver: SliverGrid.builder(
+              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 240,
+                mainAxisSpacing: 16,
+                crossAxisSpacing: 16,
+                mainAxisExtent: CraftCard.heightOf(context),
+              ),
+              itemCount: crafts.length,
+              itemBuilder: (_, index) => CraftCard(craft: crafts[index]),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _searchField() {
+    OutlineInputBorder border(Color color) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide(color: color),
+    );
+
+    return TextField(
+      onChanged: (value) => setState(() => _query = value),
+      textInputAction: TextInputAction.search,
+      style: const TextStyle(fontSize: 14, color: AppColors.text),
+      decoration: InputDecoration(
+        hintText: "Search crafts, artisans, or materials...",
+        hintStyle: const TextStyle(color: Color(0xFF9E9E9E)),
+        prefixIcon: const Icon(
+          Icons.search,
+          size: 20,
+          color: Color(0xFF8A8A8A),
+        ),
+        filled: true,
+        fillColor: Colors.white,
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(vertical: 14),
+        enabledBorder: border(const Color(0xFFE5E5E5)),
+        focusedBorder: border(AppColors.brand),
+      ),
     );
   }
 }
