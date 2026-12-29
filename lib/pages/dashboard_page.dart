@@ -37,6 +37,14 @@ const _crafts = [
   ),
 ];
 
+const _categories = [
+  "All",
+  "Pashmina",
+  "Singing Bowls",
+  "Pottery",
+  "Woodcraft",
+];
+
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
@@ -100,14 +108,16 @@ class _ExploreTab extends StatefulWidget {
 }
 
 class _ExploreTabState extends State<_ExploreTab> {
+  String _category = "All";
   String _query = "";
 
   List<Craft> get _visibleCrafts {
     final query = _query.trim().toLowerCase();
     return _crafts.where((craft) {
+      final inCategory = _category == "All" || craft.category == _category;
       final searchable = "${craft.name} ${craft.artisan} ${craft.category}"
           .toLowerCase();
-      return searchable.contains(query);
+      return inCategory && searchable.contains(query);
     }).toList();
   }
 
@@ -129,6 +139,8 @@ class _ExploreTabState extends State<_ExploreTab> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: _searchField(),
               ),
+              const SizedBox(height: 18),
+              _categoryChips(),
               const SizedBox(height: 20),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -209,6 +221,38 @@ class _ExploreTabState extends State<_ExploreTab> {
         contentPadding: const EdgeInsets.symmetric(vertical: 14),
         enabledBorder: border(const Color(0xFFE5E5E5)),
         focusedBorder: border(AppColors.brand),
+      ),
+    );
+  }
+
+  Widget _categoryChips() {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        spacing: 8,
+        children: [
+          for (final category in _categories)
+            ChoiceChip(
+              label: Text(category),
+              selected: category == _category,
+              onSelected: (_) => setState(() => _category = category),
+              showCheckmark: false,
+              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+              labelStyle: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: category == _category
+                    ? Colors.white
+                    : const Color(0xFF44443E),
+              ),
+              backgroundColor: const Color(0xFFEFEEE9),
+              selectedColor: const Color(0xFF737373),
+              side: BorderSide.none,
+              shape: const StadiumBorder(),
+            ),
+        ],
       ),
     );
   }
