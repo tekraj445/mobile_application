@@ -1,5 +1,3 @@
-
-
 import 'package:material_ui/material_ui.dart';
 import 'package:mobileapplicationapp/pages/dashboard_page.dart';
 import 'package:mobileapplicationapp/pages/register_page.dart';
@@ -71,7 +69,7 @@ class _LoginPageState extends State<LoginPage> {
             const SizedBox(height: 24),
             AuthField(
               controller: _emailController,
-              label: "Email Address",
+              label: "Email",
               hint: "you@example.com",
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,

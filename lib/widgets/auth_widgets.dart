@@ -149,7 +149,7 @@ class AuthTabs extends StatelessWidget {
             boxShadow: selected
                 ? [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.06),
+                      color: Colors.black.withValues(alpha: 0.06),
                       blurRadius: 6,
                       offset: const Offset(0, 2),
                     ),
@@ -168,6 +168,28 @@ class AuthTabs extends StatelessWidget {
       ),
     );
   }
+}
+
+InputDecoration authInputDecoration({String? hint, Widget? suffixIcon}) {
+  OutlineInputBorder border(Color color, [double width = 1]) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: color, width: width),
+      );
+
+  return InputDecoration(
+    hintText: hint,
+    hintStyle: const TextStyle(color: Color(0xFF9E9E9E)),
+    filled: true,
+    fillColor: Colors.white,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+    border: border(AppColors.border),
+    enabledBorder: border(AppColors.border),
+    focusedBorder: border(AppColors.brand, 1.5),
+    errorBorder: border(Colors.red.shade400),
+    focusedErrorBorder: border(Colors.red.shade400, 1.5),
+    suffixIcon: suffixIcon,
+  );
 }
 
 class AuthField extends StatefulWidget {
@@ -201,12 +223,6 @@ class AuthField extends StatefulWidget {
 class _AuthFieldState extends State<AuthField> {
   bool _hidden = true;
 
-  OutlineInputBorder _border(Color color, [double width = 1]) =>
-      OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: color, width: width),
-      );
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -235,20 +251,8 @@ class _AuthFieldState extends State<AuthField> {
           validator: widget.validator,
           onChanged: widget.onChanged,
           style: const TextStyle(fontSize: 15, color: AppColors.text),
-          decoration: InputDecoration(
-            hintText: widget.hint,
-            hintStyle: const TextStyle(color: Color(0xFF9E9E9E)),
-            filled: true,
-            fillColor: Colors.white,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 18,
-            ),
-            border: _border(AppColors.border),
-            enabledBorder: _border(AppColors.border),
-            focusedBorder: _border(AppColors.brand, 1.5),
-            errorBorder: _border(Colors.red.shade400),
-            focusedErrorBorder: _border(Colors.red.shade400, 1.5),
+          decoration: authInputDecoration(
+            hint: widget.hint,
             suffixIcon: widget.isPassword
                 ? IconButton(
                     icon: Icon(
@@ -314,26 +318,29 @@ class AuthBottomLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Text(
-          question,
-          style: const TextStyle(fontSize: 14, color: AppColors.muted),
-        ),
-        const SizedBox(width: 6),
-        GestureDetector(
-          onTap: onTap,
-          child: Text(
-            action,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: AppColors.brand,
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 6,
+        children: [
+          Text(
+            question,
+            style: const TextStyle(fontSize: 14, color: AppColors.muted),
+          ),
+          GestureDetector(
+            onTap: onTap,
+            child: Text(
+              action,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: AppColors.brand,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -1,10 +1,17 @@
-
-
 import 'package:material_ui/material_ui.dart';
 import 'package:mobileapplicationapp/pages/login_page.dart';
 import 'package:mobileapplicationapp/widgets/auth_widgets.dart';
 
 enum AccountRole { user, admin }
+
+enum Gender {
+  male("Male"),
+  female("Female"),
+  other("Other");
+
+  final String label;
+  const Gender(this.label);
+}
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -18,10 +25,12 @@ class _RegisterPageState extends State<RegisterPage> {
   final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
+  final _addressController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmController = TextEditingController();
 
   AccountRole _role = AccountRole.user;
+  Gender? _gender;
 
   String get _roleLabel => _role == AccountRole.user ? "User" : "Admin";
 
@@ -29,6 +38,8 @@ class _RegisterPageState extends State<RegisterPage> {
       _nameController.text.trim().isNotEmpty &&
       _emailController.text.trim().isNotEmpty &&
       _phoneController.text.trim().isNotEmpty &&
+      _addressController.text.trim().isNotEmpty &&
+      _gender != null &&
       _passwordController.text.isNotEmpty &&
       _confirmController.text.isNotEmpty;
 
@@ -53,6 +64,7 @@ class _RegisterPageState extends State<RegisterPage> {
     _nameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
+    _addressController.dispose();
     _passwordController.dispose();
     _confirmController.dispose();
     super.dispose();
@@ -78,11 +90,6 @@ class _RegisterPageState extends State<RegisterPage> {
                 fontWeight: FontWeight.w800,
                 color: AppColors.text,
               ),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              "Fill in your details to register.",
-              style: TextStyle(fontSize: 14, color: AppColors.muted),
             ),
             const SizedBox(height: 20),
             const Text(
@@ -130,7 +137,7 @@ class _RegisterPageState extends State<RegisterPage> {
             const SizedBox(height: 16),
             AuthField(
               controller: _emailController,
-              label: "Email Address",
+              label: "Email",
               hint: "you@example.com",
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
@@ -153,6 +160,50 @@ class _RegisterPageState extends State<RegisterPage> {
                 }
                 return null;
               },
+            ),
+            const SizedBox(height: 16),
+            AuthField(
+              controller: _addressController,
+              label: "Address",
+              hint: "Street, city, district",
+              keyboardType: TextInputType.streetAddress,
+              textInputAction: TextInputAction.next,
+              onChanged: refresh,
+              validator: (v) => (v == null || v.trim().isEmpty)
+                  ? "Address is required"
+                  : null,
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              "Gender",
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: AppColors.text,
+              ),
+            ),
+            const SizedBox(height: 8),
+            DropdownButtonFormField<Gender>(
+              initialValue: _gender,
+              isExpanded: true,
+              hint: const Text(
+                "Select gender",
+                style: TextStyle(fontSize: 15, color: Color(0xFF9E9E9E)),
+              ),
+              icon: const Icon(
+                Icons.keyboard_arrow_down,
+                color: AppColors.muted,
+              ),
+              style: const TextStyle(fontSize: 15, color: AppColors.text),
+              dropdownColor: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              decoration: authInputDecoration(),
+              items: [
+                for (final gender in Gender.values)
+                  DropdownMenuItem(value: gender, child: Text(gender.label)),
+              ],
+              onChanged: (value) => setState(() => _gender = value),
+              validator: (v) => v == null ? "Gender is required" : null,
             ),
             const SizedBox(height: 16),
             AuthField(

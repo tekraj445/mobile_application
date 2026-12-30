@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 class FavouritesPage extends StatelessWidget {
@@ -6,8 +5,6 @@ class FavouritesPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Text("Favourite Page"),
-    );
+    return Scaffold(body: const Center(child: Text("Favourite Page")));
   }
 }
